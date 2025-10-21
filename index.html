@@ -24,9 +24,17 @@
 </head>
 <body>
   <h2>🌱 Thành Phố Năng Lượng Xanh</h2>
-  <iframe 
-    src="https://aistudio.google.com/apps/drive/161IYbTbdR3NAfH-MSQJyvKinzb-JHT3k?showAssistant=true&showPreview=true&resourceKey=AIzaSyCCiBLJd6a1BZ_eVfbKMFFg474YWI7R3U8"
-    allow="fullscreen">
-  </iframe>
+ <script>
+    const API_KEY = "AIzaSyCCiBLJd6a1BZ_eVfbKMFFg474YWI7R3U8";
+const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=" + API_KEY;
+fetch(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ contents: [{ parts: [{ text: "Xin chào thế giới!" }] }] })
+})
+.then(res => res.json())
+.then(data => console.log(data));
+
+  </script>
 </body>
 </html>
